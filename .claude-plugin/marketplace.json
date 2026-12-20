@@ -1,0 +1,20 @@
+{
+  "name": "torx-lab",
+  "owner": {
+    "name": "Igor Holt"
+  },
+  "plugins": [
+    {
+      "name": "torx-replay",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "Replay synthetic agent permissions, compare policy outcomes and inspect a paired HyperNEAT benchmark. Read-only. No live execution.",
+      "author": {
+        "name": "Igor Holt"
+      },
+      "homepage": "https://torx-replay.igorholt.chatgpt.site/",
+      "license": "MIT"
+    }
+  ],
+  "description": "Igor Holt’s TORX Replay plugin for synthetic AI permission tests and reproducible routing experiments."
+}
