@@ -57,6 +57,12 @@ https://torx-replay.igorholt.chatgpt.site/api/mcp
 
 [OpenAI](https://torx-replay.igorholt.chatgpt.site/clients/openai) · [GitHub Copilot](https://torx-replay.igorholt.chatgpt.site/clients/copilot) · [Claude](https://torx-replay.igorholt.chatgpt.site/clients/claude) · [Gemini CLI](https://torx-replay.igorholt.chatgpt.site/clients/gemini) · [Grok](https://torx-replay.igorholt.chatgpt.site/clients/grok) · [Cursor](https://torx-replay.igorholt.chatgpt.site/clients/cursor)
 
+## Directory and review links
+
+The [Gemini CLI gallery](https://geminicli.com/extensions/?name=igor-holttorx-replay) lists this extension under igor-holt. Check the [Copilot catalog request](https://github.com/github/awesome-copilot/issues/7367) and [Grok Build pull request](https://github.com/xai-org/plugin-marketplace/pull/2870) for their review outcomes.
+
+For a remote connector, use the [Muse test case](https://torx-replay.igorholt.chatgpt.site/guide#muse) and [check the public endpoint](https://torx-replay.igorholt.chatgpt.site/#connect). The test case describes the integration independently of directory approval.
+
 ## What happens at exactly 95% risk?
 
 Ask your client to run `torx_replay` with these synthetic arguments. Probabilities use integer basis points.
