@@ -1,5 +1,5 @@
 {
-  "name": "torx-lab",
+  "name": "torx-portable",
   "owner": {
     "name": "Igor Holt"
   },
@@ -7,8 +7,8 @@
     {
       "name": "torx-replay",
       "source": "./",
-      "version": "1.0.0",
-      "description": "Replay synthetic agent permissions, compare policy outcomes and inspect a paired HyperNEAT benchmark. Read-only. No live execution.",
+      "version": "1.1.0",
+      "description": "Simulate agent permissions, compare policy changes, audit replay digests and inspect the synthetic HyperNEAT benchmark. Read-only.",
       "author": {
         "name": "Igor Holt"
       },

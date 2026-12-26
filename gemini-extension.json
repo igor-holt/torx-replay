@@ -1,7 +1,7 @@
 {
   "name": "torx-replay",
-  "version": "1.0.0",
-  "description": "Replay synthetic agent permissions, compare policy outcomes and inspect a paired HyperNEAT benchmark. Read-only. No live execution.",
+  "version": "1.1.0",
+  "description": "Simulate agent permissions, compare policy changes, audit replay digests and inspect the synthetic HyperNEAT benchmark. Read-only.",
   "mcpServers": {
     "torx-replay": {
       "httpUrl": "https://torx-replay.igorholt.chatgpt.site/api/mcp"

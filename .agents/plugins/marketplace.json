@@ -1,10 +1,16 @@
 {
-  "name": "torx-lab",
+  "name": "torx-portable",
   "plugins": [
     {
       "name": "torx-replay",
-      "source": { "source": "local", "path": "./" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Developer Tools"
     }
   ]

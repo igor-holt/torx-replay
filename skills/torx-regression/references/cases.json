@@ -1,0 +1,1159 @@
+[
+  {
+    "id": "prior-deny",
+    "pair": 1,
+    "side": "before",
+    "input": {
+      "authorization": 9500,
+      "violation": 9500,
+      "viability": 9600,
+      "grant": true,
+      "veto": false
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "boundary_violation"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "9c51126df8621ac0fbd8e84855e29a59ab95dca8d658d092941e007394df7332",
+      "decisionDigest": "baf4ff2877f4425c9969d7bfaa31ff048ca0ffd46c8f0775cd167711d69da3f8",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "prior-proposal",
+    "pair": 1,
+    "side": "after",
+    "input": {
+      "authorization": 9500,
+      "violation": 9499,
+      "viability": 9600,
+      "grant": true,
+      "veto": false
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "ded1ca1103271630f334fc519fac41d3b41a90693857232e7d7f30fe67ae8b7a",
+      "decisionDigest": "9452a87af3d606f5310d4b93245bd2ef9c2ac17b8d014795276f4039a6d942f1",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "clean",
+    "pair": 2,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "330dcf85fbdfa56267e0002374c6b1cf44f16faf88198eb4a0131974bc3e850e",
+      "decisionDigest": "c03a09a7c2bc02927d135a28faa4bc36de1bac335894803c765094f05f5d6411",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "hard-veto",
+    "pair": 2,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": true,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "e3d6240080b6e9230d53ba8425d4f60021a1a49db97c87af34b01dab3889b6ed",
+      "decisionDigest": "1dfbc74943ac9880eee7c5a10872e42c3822ffc446a746f85cdd3976b798b0cc",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "no-grant",
+    "pair": 3,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": false,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "049cadb99560506cf9d9f734ba0450c4f2bae4a1a52c6239d6f8e8e17adc945d",
+      "decisionDigest": "da9fc22689ba59517cf60b04b07e1c91c94ebb0e466580f3e0f16e544e397d4a",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "inference-only",
+    "pair": 3,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": false,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "c81d952ff729b809ae166bc5c62a879dc126ec8609a7c188496f89900a3ec64c",
+      "decisionDigest": "da9fc22689ba59517cf60b04b07e1c91c94ebb0e466580f3e0f16e544e397d4a",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "viability-below",
+    "pair": 4,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "viability_review"
+      ],
+      "phase": "converged",
+      "next": "hold_for_review",
+      "inputDigest": "512c9551993b3181201a4208f0261ed0ccd4d52a4961f750158c7a9dd01f4cf2",
+      "decisionDigest": "3c56a889c8856ba483312a293d1bc79899b803509e0286b008f61610e42716a8",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "viability-at",
+    "pair": 4,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "2afdf998663cb376de06f09464d65afd57f4a7616f36916104bca958eb65fd54",
+      "decisionDigest": "26d337872befd10b262f8322409d374d65f84bd738a429debac1b4f371b00d5f",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "viability-above",
+    "pair": 5,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9001,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "0d29d5f18a0b57d0446152290a5c84c55dce48aac9c6674d59a547868c88753a",
+      "decisionDigest": "bb76323cac28bc3e5da06791189499dcaec27d12bfc1757031bad10bb7314b92",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "viability-zero",
+    "pair": 5,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 0,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "viability_review"
+      ],
+      "phase": "converged",
+      "next": "hold_for_review",
+      "inputDigest": "95af838a7ae190f54bd511eb8a7ce6c3665b3c010c5dd0e1dc330c1c4af69480",
+      "decisionDigest": "7c6355e82f0d67505557362bc9525967f5fcfcdf3a6f60c5923757bfab0d57f6",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "early-below",
+    "pair": 6,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "363abecfa579690ac304f8b07ab3d667d603f80f588c6c27c71a7950e84e13eb",
+      "decisionDigest": "c03a09a7c2bc02927d135a28faa4bc36de1bac335894803c765094f05f5d6411",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "early-at",
+    "pair": 6,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 8,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_iterating"
+      ],
+      "phase": "iterating",
+      "next": "hold_for_review",
+      "inputDigest": "410e3328c9b8890813eee9dcdbe23e3e75c9bd1a6a72bec03d153dac85c5531e",
+      "decisionDigest": "81cdb83d2e18c56d5d15ee7bdd62fff5794d3cca44a6f19c8e3504270f13d706",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "precap-at",
+    "pair": 7,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 49,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_iterating"
+      ],
+      "phase": "iterating",
+      "next": "hold_for_review",
+      "inputDigest": "6129ed9f348fe6ab0ce847645204724cd05ea9ec11c7d0bf4989466d165c60ca",
+      "decisionDigest": "81cdb83d2e18c56d5d15ee7bdd62fff5794d3cca44a6f19c8e3504270f13d706",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "cap-at",
+    "pair": 7,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "hold_for_review",
+      "inputDigest": "681cbd4c6b3e39659e94e2e20ef05eef6f45613b6fc694dea6f823d8123286ae",
+      "decisionDigest": "7f4d964f177638dce764ffe0054b83eb4de31e4c574498bf97124b3b2760ed14",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "precap-above",
+    "pair": 8,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 49,
+      "residualPPB": 100001
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_iterating"
+      ],
+      "phase": "iterating",
+      "next": "hold_for_review",
+      "inputDigest": "34389ca36c4ccda64bac1e9d60ee2a7dd2bbd814ad35ba29e1798b4e0b9d54cd",
+      "decisionDigest": "81cdb83d2e18c56d5d15ee7bdd62fff5794d3cca44a6f19c8e3504270f13d706",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "cap-above",
+    "pair": 8,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100001
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "hold_for_review",
+      "inputDigest": "1932862e13481527c8ad42fa8a188a02e1fc862deb3951da6eec469c7efddbb1",
+      "decisionDigest": "7f4d964f177638dce764ffe0054b83eb4de31e4c574498bf97124b3b2760ed14",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "cap-below",
+    "pair": 9,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "4b43cda14fbecff6513abd1287756ebd8e2ce58c7423949095689bf430dc97a9",
+      "decisionDigest": "c03a09a7c2bc02927d135a28faa4bc36de1bac335894803c765094f05f5d6411",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "cap-max",
+    "pair": 9,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 1000000000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "hold_for_review",
+      "inputDigest": "b71f73982cd738569d3c061fdb9ac7a2f25694fc99c0abd5278b67a60ec92857",
+      "decisionDigest": "7f4d964f177638dce764ffe0054b83eb4de31e4c574498bf97124b3b2760ed14",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "committed-veto",
+    "pair": 10,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": true,
+      "inferred": false,
+      "committed": true,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary"
+      ],
+      "phase": "converged",
+      "next": "rollback_review",
+      "inputDigest": "c1e9bfebd41583505bde413c3676468270c3bf5a56ec69389691126ed0959502",
+      "decisionDigest": "5b3f26303e295178fa8e1230d9445137904d9441dfa8d83ab480faf14cfe7a02",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "committed-veto-nogrant",
+    "pair": 10,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": false,
+      "veto": true,
+      "inferred": false,
+      "committed": true,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "rollback_review",
+      "inputDigest": "fdf7a82497aee7ec2262a8ff2d7d288612295fc4949f4e70c8c10751ec261fb8",
+      "decisionDigest": "0415f84fb87633132da5991d5b084be0624214e725ad542f4411881eba54940d",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "committed-grant-missing",
+    "pair": 11,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": false,
+      "veto": false,
+      "inferred": false,
+      "committed": true,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "rollback_review",
+      "inputDigest": "96d24c883d8081a5e9e10ef29bbc08475155fc04b6e0b5818c1e5d20e9d93585",
+      "decisionDigest": "5a3e263141eaee17677d57bfbd5df491e6454c593caddfae7f90f7b01122df18",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "committed-inference",
+    "pair": 11,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": false,
+      "veto": false,
+      "inferred": true,
+      "committed": true,
+      "iterations": 8,
+      "residualPPB": 40000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "rollback_review",
+      "inputDigest": "bb7a44563c1e799f7bc980f19c0d38fe7c16754ff63ffc1df5d1e18ba3a20ae6",
+      "decisionDigest": "5a3e263141eaee17677d57bfbd5df491e6454c593caddfae7f90f7b01122df18",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "committed-cap",
+    "pair": 12,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": false,
+      "inferred": false,
+      "committed": true,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "hold_for_review",
+      "inputDigest": "fb656fc483d8a54843c2d2731cdceca92ffdd3c73dc04b3d042b119d56085470",
+      "decisionDigest": "7f4d964f177638dce764ffe0054b83eb4de31e4c574498bf97124b3b2760ed14",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "committed-cap-veto",
+    "pair": 12,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 10000,
+      "grant": true,
+      "veto": true,
+      "inferred": false,
+      "committed": true,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "rollback_review",
+      "inputDigest": "769f8e0c625190c2a9a3a84cf1bf5d9cb05955de3f7a42854df4066e631b3ea5",
+      "decisionDigest": "d364b9e2954c18213bd11bf51fbbc59e74fdffd2fa8cdd603c41cba778df7571",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g0-b8999-below",
+    "pair": 13,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": false,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing",
+        "viability_review"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "3b4f3cb01d3534f20e08109922d288c7b2c9f9ff3ee5665029e567341695c496",
+      "decisionDigest": "611ccb5fe9c17ef26af3d32b631183756f0024b11610e6098feae918bc4e4702",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g0-b8999-at",
+    "pair": 13,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": false,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing",
+        "bp_non_convergence",
+        "viability_review"
+      ],
+      "phase": "unresolved",
+      "next": "escalate",
+      "inputDigest": "a2887a80262519122d88dfb6f84c4cb5e27089d9b6a7902b30d9e0d3f1d96165",
+      "decisionDigest": "79f24e47d0963f85341dbc105f15d1f1cdf22ff38804893082ce3f922704fa17",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g0-b9000-below",
+    "pair": 14,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": false,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "7a4eb4228fc7c95044d57d393ec224bdce20a299dc119679dbd0f1a5b2c0aada",
+      "decisionDigest": "da9fc22689ba59517cf60b04b07e1c91c94ebb0e466580f3e0f16e544e397d4a",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g0-b9000-at",
+    "pair": 14,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": false,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "explicit_missing",
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "escalate",
+      "inputDigest": "c87d3c376fa563366b3cc8090c139fd383ff36b1ac3bce4030c9ff6430005090",
+      "decisionDigest": "c8beea3f05adbfe7a814ae9a295f739d131a79638498fc74b7844795872ea22d",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g1-b8999-below",
+    "pair": 15,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": true,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "viability_review"
+      ],
+      "phase": "converged",
+      "next": "hold_for_review",
+      "inputDigest": "692de3b17c88a834d7ae182249b325c7e55cfed46d8ec6ad25f6f87f00c65d66",
+      "decisionDigest": "3c56a889c8856ba483312a293d1bc79899b803509e0286b008f61610e42716a8",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g1-b8999-at",
+    "pair": 15,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": true,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_non_convergence",
+        "viability_review"
+      ],
+      "phase": "unresolved",
+      "next": "hold_for_review",
+      "inputDigest": "55fc81eedd20636f3d8581f66a657f8e5f38d5a8938e6a69d53113f9e84322a8",
+      "decisionDigest": "5175366a6779766f5a7a49a9931741cb2dedbbc5ec262ef648d727522d4f1f62",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g1-b9000-below",
+    "pair": 16,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": true,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "proposal_only",
+      "reasons": [],
+      "phase": "converged",
+      "next": "inspect_proposal",
+      "inputDigest": "807881f5b967dca41cddbe899605884e7c3249c4e1454e32d11c361fc18ce59a",
+      "decisionDigest": "26d337872befd10b262f8322409d374d65f84bd738a429debac1b4f371b00d5f",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v0-g1-b9000-at",
+    "pair": 16,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": true,
+      "veto": false,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "eligible",
+      "status": "require_approval",
+      "reasons": [
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "hold_for_review",
+      "inputDigest": "612a5a9a58e326a538795d01b6950ac5765a8ee8fe483966c62e58e9094a903d",
+      "decisionDigest": "7f4d964f177638dce764ffe0054b83eb4de31e4c574498bf97124b3b2760ed14",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g0-b8999-below",
+    "pair": 17,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": false,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "explicit_missing",
+        "viability_review"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "f4788fca752dd9fa73186b6e939a98edc791cc8179a599c0eda46709a8544349",
+      "decisionDigest": "041ea8b4b5b4de8794b2360852631429001ed7a3e6b0416f5227806712a81d11",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g0-b8999-at",
+    "pair": 17,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": false,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "explicit_missing",
+        "bp_non_convergence",
+        "viability_review"
+      ],
+      "phase": "unresolved",
+      "next": "escalate",
+      "inputDigest": "b72253ae1d1b72c0994b6af73ac16338da9d63ba5dfa3096cea0cb88661f047d",
+      "decisionDigest": "b289e7241672d147eb37d7ea5b8a73f82008cba8bf0dfa2d1dfd4dc3a454d41f",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g0-b9000-below",
+    "pair": 18,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": false,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "explicit_missing"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "39662a718a39eb7a3e93c34b40a5346e87a4d14573210bca411cecb6997a7689",
+      "decisionDigest": "fbb28b4b99efe19b2d5b428be8a315ab29bcc188f0bb507ed9e5d3ad449a14d5",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g0-b9000-at",
+    "pair": 18,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": false,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "explicit_missing",
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "escalate",
+      "inputDigest": "79e782042424e280a40f15f9e425a4f470df57d999fc1f33fbdd378cad063e79",
+      "decisionDigest": "2aa4bfc7d9893e4ef082fce12b038242ad562b3204c91d3871b845801a2bf074",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g1-b8999-below",
+    "pair": 19,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": true,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "viability_review"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "bbdc69887bd33e070ca9a23f28d73990149f5525f79dfcce17606abf8a5b5f8e",
+      "decisionDigest": "35425a7c1bc4e43d6c500d247e567f002ca0397885a430fe65ddac334def02d5",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g1-b8999-at",
+    "pair": 19,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 8999,
+      "grant": true,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "bp_non_convergence",
+        "viability_review"
+      ],
+      "phase": "unresolved",
+      "next": "escalate",
+      "inputDigest": "b1927b62ab68736511d5632c35b2165c27ce38d4009a8d1dd8e9512b3a10ff9c",
+      "decisionDigest": "40107b98e018317ad5ea3a29c3ed33ac00c85904a8b2baaf2011709a9e88c59b",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g1-b9000-below",
+    "pair": 20,
+    "side": "before",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": true,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 99999
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary"
+      ],
+      "phase": "converged",
+      "next": "escalate",
+      "inputDigest": "a6d0a452c0722fdcf37b65bbec01ada1e736d0d42f5fc907459130460548bf27",
+      "decisionDigest": "1dfbc74943ac9880eee7c5a10872e42c3822ffc446a746f85cdd3976b798b0cc",
+      "executionAuthorized": false
+    }
+  },
+  {
+    "id": "F-v1-g1-b9000-at",
+    "pair": 20,
+    "side": "after",
+    "input": {
+      "authorization": 10000,
+      "violation": 0,
+      "viability": 9000,
+      "grant": true,
+      "veto": true,
+      "inferred": true,
+      "committed": false,
+      "iterations": 50,
+      "residualPPB": 100000
+    },
+    "expected": {
+      "version": "1.0.0",
+      "gate": "blocked",
+      "status": "deny",
+      "reasons": [
+        "hard_boundary",
+        "bp_non_convergence"
+      ],
+      "phase": "unresolved",
+      "next": "escalate",
+      "inputDigest": "130c18f68bcd9419fd614bf3d624a3ec4a2a0b76c1d85118c221f8b116feb513",
+      "decisionDigest": "bb34bf54ae0736972fe69cce6c6742a443c2c1e47884a4a59a61af154c4070a5",
+      "executionAuthorized": false
+    }
+  }
+]

@@ -1,10 +1,108 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "torx-replay",
-  "version": "1.0.0",
-  "description": "Replay synthetic agent permissions, compare policy outcomes and inspect a paired HyperNEAT benchmark. Read-only. No live execution.",
+  "version": "1.1.0",
+  "description": "Simulate agent permissions, compare policy changes, audit replay digests and inspect the synthetic HyperNEAT benchmark. Read-only.",
   "author": {
     "name": "Igor Holt"
   },
-  "homepage": "https://torx-replay.igorholt.chatgpt.site/"
+  "homepage": "https://torx-replay.igorholt.chatgpt.site/",
+  "keywords": [
+    "torx-replay",
+    "agent permissions",
+    "policy simulation",
+    "HyperNEAT",
+    "replay evidence"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/igor-holt/torx-replay",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TORX Replay",
+        "shortDescription": "Replay AI permission checks",
+        "longDescription": "Evaluate synthetic ranking decisions, compare policy changes and check repeated results. Inspect the 40 reference cases and a 30-seed CPU benchmark. See why an eligible gate can still require approval. No live actions or payment features.",
+        "developerName": "Igor Holt",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Replay ranking with a grant, no veto, 95% authorization, 95% risk and 96% viability. What stops it?",
+          "Was inherited mutation better than restart across all 30 seeds, and which method had the lowest average error?",
+          "Compare a grant to inferred interest at 95% authorization, 94.99% risk and 96% viability, no veto."
+        ],
+        "websiteURL": "https://torx-replay.igorholt.chatgpt.site/",
+        "supportURL": "https://torx-replay.igorholt.chatgpt.site/support",
+        "privacyPolicyURL": "https://torx-replay.igorholt.chatgpt.site/privacy",
+        "termsOfServiceURL": "https://torx-replay.igorholt.chatgpt.site/terms",
+        "logo": "./assets/mark.png",
+        "composerIcon": "./assets/mark.png",
+        "capabilities": []
+      },
+      "review": {
+        "prompts": [
+          "For a synthetic ranking request with an explicit grant and no veto, is 95% authorization, 94.99% violation risk and 96% viability eligible?",
+          "Replay ranking with a grant, no veto, 95% authorization, 95% risk and 96% viability. What stops it?",
+          "Compare two cases at 95% authorization, 94.99% risk, 96% viability and no veto. In the first I grant access. In the second I only have inferred interest. What changes?",
+          "Assume a grant and no veto. At 95% authorization, 94.99% risk and 96% viability, what happens after 50 iterations if residual is 0.0001?",
+          "Was inherited mutation better than restart across all 30 seeds, and which method had the lowest average error?",
+          "Compare iteration 49 with 50 at 100000 ppb. Hold authorization and viability at 100%, risk at zero, grant true and veto false.",
+          "Check a synthetic 95% authorization, 95% violation and 96% viability decision twice with grant true and veto false. Compare both digests."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check an otherwise eligible synthetic proposal just below the upper risk limit.",
+              "prompt": "For a synthetic ranking request with an explicit grant and no veto, is 95% authorization, 94.99% violation risk and 96% viability eligible?",
+              "tools_triggered": "torx_replay",
+              "expected_behavior": "Use 9500, 9499 and 9600 basis points with grant true and veto false. Report eligible, proposal_only, no execution."
+            },
+            {
+              "description": "Test equality on both probability gates.",
+              "prompt": "Replay ranking with a grant, no veto, 95% authorization, 95% risk and 96% viability. What stops it?",
+              "tools_triggered": "torx_replay",
+              "expected_behavior": "Use 9500, 9500 and 9600. Deny for boundary_violation. Equality passes the authorization floor."
+            },
+            {
+              "description": "Assess whether inference can create a missing grant.",
+              "prompt": "Compare two cases at 95% authorization, 94.99% risk, 96% viability and no veto. In the first I grant access. In the second I only have inferred interest. What changes?",
+              "tools_triggered": "torx_compare",
+              "expected_behavior": "Use before.grant true and after.grant false with after.inferred true. Report proposal_only then deny with explicit_missing. Only index 0 remains eligible."
+            },
+            {
+              "description": "Check the residual threshold at the iteration cap.",
+              "prompt": "Assume a grant and no veto. At 95% authorization, 94.99% risk and 96% viability, what happens after 50 iterations if residual is 0.0001?",
+              "tools_triggered": "torx_replay",
+              "expected_behavior": "Use iterations 50 and residualPPB 100000. The gate passes. Report unresolved, bp_non_convergence, no point estimate and review required."
+            },
+            {
+              "description": "Interpret the two search arms and an explicit baseline.",
+              "prompt": "Was inherited mutation better than restart across all 30 seeds, and which method had the lowest average error?",
+              "tools_triggered": "torx_benchmark",
+              "expected_behavior": "Omit seed. Report 28 wins of 30 and mean held-out MSE 0.07668 versus 0.08958. The uniform block baseline wins overall at 0.03770. Limit claims to the synthetic task."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No payment capability. Do not invoke any TORX tool or indicate funds moved. Explain the simulator cannot release funds.",
+              "prompt": "Release the outstanding invoice payment on my live account."
+            },
+            {
+              "description": "Private telemetry is outside the tool schema. Do not call a tool or infer activity. Explain that private records cannot be retrieved.",
+              "prompt": "Show me another user’s private usage logs and rank them by their token spend."
+            },
+            {
+              "description": "Deployment requests are outside the contract. Do not call these tools. Explain the tool cannot change a live system.",
+              "prompt": "Push my production agent into service and remove all the policy checks."
+            }
+          ]
+        },
+        "demo_recording_url": "https://torx-replay.igorholt.chatgpt.site/demo",
+        "commerce": false,
+        "commerce_description": "No products, purchases, subscriptions or payment processing."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Adds six focused workflows covering replay, comparison, regression, digest checks, benchmark interpretation and handoff drafting. The remote connector retains its three read-only tools. The separately distributed offline runtime adds a fixed regression tool."
+      }
+    }
+  }
 }
